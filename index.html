@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3e8d4">
+<title>LADHA — Street Food • Délices</title>
+<style>
+:root{--cream:#f3e8d4;--paper:#fff9ed;--sage:#a8b99a;--olive:#52652d;--deep:#263d20;--ink:#23351f;--gold:#e9c85e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between}
+.pill{border:0;border-radius:30px;background:var(--paper);padding:13px 20px;box-shadow:0 4px 16px #44351b18;color:var(--ink)}
+.brand{text-align:center;padding:12px 0 20px}.brand-mark{font-size:clamp(48px,9vw,86px);font-family:Georgia,serif;font-weight:900;letter-spacing:2px;line-height:.95;color:var(--deep)}
+.brand-sub{font-size:clamp(11px,2vw,18px);font-weight:700;letter-spacing:5px;margin-top:8px}.tagline{font-family:Georgia,serif;font-style:italic;font-size:clamp(18px,3vw,27px);margin:12px 0 0}
+.hero{position:relative;min-height:340px;border-radius:22px;overflow:hidden;background:#4b4b2d;display:flex;align-items:center;box-shadow:0 10px 28px #5a45231a}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171b0d05 0%,#17200c22 45%,#17200cbd 100%),url('assets/hero-tacos.jpg') left center/cover no-repeat}
+.hero-copy{position:relative;margin-left:auto;width:48%;padding:35px;color:white;text-align:center;text-shadow:0 2px 8px #0007}
+.hero-copy .eyebrow{font-size:clamp(20px,3.5vw,36px);font-style:italic}.hero-copy h1{font-size:clamp(30px,5vw,54px);margin:4px 0 22px;line-height:1.05}.hero-copy h1 em{color:#d9e77b;font-family:Georgia,serif}
+.cta{display:inline-block;background:var(--olive);color:white;border:2px solid #e8db86;border-radius:30px;padding:13px 30px;text-decoration:none;font-weight:bold}
+.section-title{display:flex;align-items:center;gap:24px;margin:28px 0 18px;text-align:center}.section-title:before,.section-title:after{content:"";height:2px;background:var(--deep);flex:1}.section-title h2{font-size:clamp(30px,5vw,48px);margin:0;color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.category{display:block;overflow:hidden;border-radius:19px;background:var(--olive);color:white;text-decoration:none;box-shadow:0 5px 12px #40351d24;transition:transform .18s}.category:hover{transform:translateY(-3px)}
+.category img{width:100%;height:170px;object-fit:cover;display:block}.cat-label{min-height:58px;display:flex;align-items:center;justify-content:space-between;padding:9px 14px;font-weight:800;font-size:clamp(14px,2vw,20px);gap:8px}.cat-icon{font-size:23px;color:var(--gold)}.arrow{width:35px;height:35px;border-radius:50%;background:var(--paper);color:var(--deep);display:grid;place-items:center;font-size:25px;flex-shrink:0}
+.tasty{grid-column:2}.features{display:flex;justify-content:center;gap:clamp(15px,5vw,65px);padding:40px 0 28px}.feature{display:flex;align-items:center;gap:12px;font-size:17px}.feature b{font-size:32px;font-weight:400}
+footer{background:var(--deep);color:white;text-align:center;padding:26px 15px;font-family:Georgia,serif;font-size:22px;letter-spacing:1px}
+.menu-section{padding:36px 0 55px;display:none}.menu-section.active{display:block}.back{border:0;background:transparent;color:var(--deep);font-weight:bold;padding:10px 0;cursor:pointer}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.product{background:var(--paper);border-radius:15px;padding:17px;display:flex;justify-content:space-between;gap:12px;box-shadow:0 3px 12px #40351d10}.product h3{margin:0 0 6px}.product p{margin:0;color:#665f50;font-size:14px}.price{font-weight:bold;color:var(--olive);white-space:nowrap}
+.editor{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--deep);color:white;border:0;border-radius:30px;padding:13px 18px;box-shadow:0 4px 20px #0003;cursor:pointer}
+.panel{position:fixed;inset:0 0 0 auto;width:min(410px,100%);background:#fffaf0;z-index:10;box-shadow:-8px 0 30px #0003;padding:22px;overflow:auto;display:none}.panel.open{display:block}.panel h2{margin-top:0}.panel label{display:block;font-size:13px;font-weight:bold;margin:14px 0 5px}.panel input,.panel textarea{width:100%;padding:10px;border:1px solid #c9c0ac;border-radius:8px;background:white}.panel textarea{min-height:70px}.panel .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.panel button{border:0;border-radius:9px;padding:10px 14px;background:var(--olive);color:white;cursor:pointer}.panel button.secondary{background:#ddd4c3;color:#28351f}.hint{font-size:12px;color:#716a5d;line-height:1.5}
+.editing [data-edit]{outline:2px dashed #c49c37;outline-offset:3px;cursor:text}
+@media(max-width:700px){.wrap{padding:0 12px}.hero{min-height:310px}.hero-copy{width:56%;padding:18px}.hero:before{background:linear-gradient(90deg,#171b0d00 0%,#17200c55 40%,#17200cce 100%),url('assets/hero-tacos.jpg') 35% center/cover no-repeat}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category img{height:130px}.cat-label{min-height:49px;padding:7px 9px}.tasty{grid-column:1 / -1;width:70%;justify-self:center}.features{gap:14px;flex-wrap:wrap}.feature{font-size:13px}.products{grid-template-columns:1fr}}
+@media(max-width:390px){.hero-copy{width:60%}.hero-copy h1{font-size:27px}.brand-sub{letter-spacing:3px}.category img{height:112px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <div class="topbar"><button class="pill" aria-label="Menu">☰</button><button class="pill">🍴 Bon appétit ! ♡</button></div>
+ <div class="brand">
+  <div class="brand-mark" data-edit="brand">LADHA</div>
+  <div class="brand-sub" data-edit="subtitle">STREET FOOD • DÉLICES</div>
+  <p class="tagline" data-edit="tagline">Le goût qui fait la différence.</p>
+ </div>
+</header>
+<main class="wrap">
+ <section id="home">
+  <div class="hero"><div class="hero-copy">
+   <div class="eyebrow" data-edit="heroEyebrow">Découvrez notre</div>
+   <h1 data-edit="heroTitle">menu <em>gourmand</em></h1>
+   <a class="cta" href="#categories">Voir le menu　›</a>
+  </div></div>
+  <div class="section-title" id="categories"><h2>Notre Menu</h2></div>
+  <div class="grid" id="categoryGrid"></div>
+  <div class="features">
+   <div class="feature"><b>♧</b><span>Qualité<br>au rendez-vous</span></div>
+   <div class="feature"><b>☆</b><span>Saveurs<br>uniques</span></div>
+   <div class="feature"><b>♡</b><span>Plaisir<br>garanti</span></div>
+  </div>
+ </section>
+ <section class="menu-section" id="menuSection">
+  <button class="back" onclick="showHome()">← Retour au menu</button>
+  <div class="section-title"><h2 id="menuTitle">Nos produits</h2></div>
+  <div class="products" id="productList"></div>
+ </section>
+</main>
+<footer><span data-edit="footer">LADHA • FAIT AVEC GOÛT</span></footer>
+<button class="editor" onclick="toggleEditor()">⚙ Modifier le site</button>
+<aside class="panel" id="panel">
+ <h2>Personnaliser LADHA</h2>
+ <p class="hint">Modifie les textes, les catégories, les produits et les prix. Les changements sont enregistrés sur cet appareil/navigateur. Le bouton « Exporter » permet de sauvegarder tes réglages.</p>
+ <label>Nom de l’enseigne</label><input id="brandInput">
+ <label>Slogan</label><input id="taglineInput">
+ <label>Couleur beige (fond)</label><input id="creamInput" type="color">
+ <label>Vert des cartes et boutons</label><input id="oliveInput" type="color">
+ <label>Vert foncé du texte</label><input id="deepInput" type="color">
+ <label>Catégories et produits (un par ligne : Catégorie | Produit | Prix | Description)</label>
+ <textarea id="dataInput" rows="13"></textarea>
+ <div class="actions">
+  <button onclick="applySettings()">Enregistrer</button>
+  <button class="secondary" onclick="exportSettings()">Exporter</button>
+  <button class="secondary" onclick="document.getElementById('importFile').click()">Importer</button>
+  <button class="secondary" onclick="document.getElementById('panel').classList.remove('open')">Fermer</button>
+ </div>
+ <input id="importFile" type="file" accept="application/json" hidden onchange="importSettings(event)">
+ <p class="hint">Pour changer les photos, remplace les fichiers correspondants dans le dossier assets en gardant les mêmes noms : tacos.jpg, burger.jpg, panini.jpg, jus.jpg, frites.jpg, wings.jpg, tasty-crusty.jpg et hero-tacos.jpg.</p>
+</aside>
+<script>
+const initial = {
+ brand:"LADHA", subtitle:"STREET FOOD • DÉLICES", tagline:"Le goût qui fait la différence.",
+ heroEyebrow:"Découvrez notre", heroTitle:"menu gourmand", footer:"LADHA • FAIT AVEC GOÛT",
+ cream:"#f3e8d4", olive:"#52652d", deep:"#263d20",
+ categories:[
+  {name:"Tacos",icon:"🌮",image:"tacos.jpg"},
+  {name:"Burgers",icon:"🍔",image:"burger.jpg"},
+  {name:"Paninis",icon:"🥪",image:"panini.jpg"},
+  {name:"Jus",icon:"🥤",image:"jus.jpg"},
+  {name:"Frites",icon:"🍟",image:"frites.jpg"},
+  {name:"KFC / Wings",icon:"🍗",image:"wings.jpg"},
+  {name:"Tasty Crusty",icon:"♨",image:"tasty-crusty.jpg"}
+ ],
+ products:[
+  ["Tacos","Tacos poulet","À compléter","Description à ajouter"],
+  ["Burgers","Burger classique","À compléter","Description à ajouter"],
+  ["Paninis","Panini classique","À compléter","Description à ajouter"],
+  ["Jus","Jus du jour","À compléter","Description à ajouter"],
+  ["Frites","Portion de frites","À compléter","Description à ajouter"],
+  ["KFC / Wings","Wings croustillantes","À compléter","Description à ajouter"],
+  ["Tasty Crusty","Tasty Crusty","À compléter","Description à ajouter"]
+ ]
+};
+let state=JSON.parse(localStorage.getItem("ladhaSiteSettings")||"null")||initial;
+function save(){localStorage.setItem("ladhaSiteSettings",JSON.stringify(state))}
+function render(){
+ document.querySelectorAll("[data-edit]").forEach(el=>{const k=el.dataset.edit;el.textContent=state[k]||""});
+ document.documentElement.style.setProperty("--cream",state.cream);
+ document.documentElement.style.setProperty("--olive",state.olive);
+ document.documentElement.style.setProperty("--deep",state.deep);
+ document.documentElement.style.setProperty("--ink",state.deep);
+ document.body.style.background=state.cream;
+ const grid=document.getElementById("categoryGrid");grid.innerHTML="";
+ state.categories.forEach((c,i)=>{const a=document.createElement("a");a.className="category"+(i===6?" tasty":"");a.href="#"+encodeURIComponent(c.name);a.innerHTML=`<img src="assets/${c.image}" alt="${c.name}"><div class="cat-label"><span class="cat-icon">${c.icon}</span><span>${c.name}</span><span class="arrow">›</span></div>`;a.onclick=e=>{e.preventDefault();showCategory(c.name)};grid.appendChild(a)});
+}
+function showCategory(name){
+ document.getElementById("home").style.display="none";document.getElementById("menuSection").classList.add("active");
+ document.getElementById("menuTitle").textContent=name;
+ const list=document.getElementById("productList");list.innerHTML="";
+ const rows=state.products.filter(p=>p[0].toLowerCase()===name.toLowerCase());
+ (rows.length?rows:[[name,"Produit à ajouter","Prix à compléter","Ajoute ici la description"]]).forEach(p=>{const d=document.createElement("article");d.className="product";d.innerHTML=`<div><h3>${escapeHtml(p[1])}</h3><p>${escapeHtml(p[3]||"")}</p></div><div class="price">${escapeHtml(p[2]||"")}</div>`;list.appendChild(d)});
+ window.scrollTo(0,0)
+}
+function showHome(){document.getElementById("home").style.display="block";document.getElementById("menuSection").classList.remove("active");window.scrollTo(0,0)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toggleEditor(){
+ const p=document.getElementById("panel");p.classList.toggle("open");
+ document.getElementById("brandInput").value=state.brand;
+ document.getElementById("taglineInput").value=state.tagline;
+ document.getElementById("creamInput").value=state.cream;
+ document.getElementById("oliveInput").value=state.olive;
+ document.getElementById("deepInput").value=state.deep;
+ document.getElementById("dataInput").value=state.products.map(p=>p.join(" | ")).join("\n");
+}
+function applySettings(){
+ state.brand=document.getElementById("brandInput").value||"LADHA";
+ state.tagline=document.getElementById("taglineInput").value;
+ state.cream=document.getElementById("creamInput").value;
+ state.olive=document.getElementById("oliveInput").value;
+ state.deep=document.getElementById("deepInput").value;
+ state.products=document.getElementById("dataInput").value.split("\n").filter(Boolean).map(line=>line.split("|").map(x=>x.trim()));
+ save();render();document.getElementById("panel").classList.remove("open")
+}
+function exportSettings(){const b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ladha-reglages.json";a.click();URL.revokeObjectURL(a.href)}
+function importSettings(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();render();toggleEditor()}catch{alert("Fichier de réglages invalide.")}};r.readAsText(f)}
+render();
+</script>
+</body></html>
